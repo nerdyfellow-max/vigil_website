@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VIGIL Home Safety Rover</title>
-<meta name="claude:search" content="A dark, futuristic showcase website for VIGIL, a robotics competition project: a four-wheeled home safety rover that patrols a home and detects gas, motion and obstacles. Visitors scroll through the problem, solution, features, how it works, components, impact and a gallery, and can play a built-in endless runner game like the Chrome dinosaur game. Both games have levels. A second game, VIGIL Dash, is a rhythm-style cube jumper with spikes, blocks and jump pads. Both games have sound effects with a mute button, the site opens with an animated VIGIL loading screen, glowing circuit lines move across the background, cards light up with a running glow border, and a soft cyan glow trail follows the mouse. A third game, Gas Hunt, is a maze where you find hidden gas leaks with a sensor before time runs out. A feedback form lets visitors rate the project and email their comments to the team.">
+<meta name="claude:search" content="A dark, futuristic showcase website for VIGIL, a robotics competition project: a four-wheeled home safety rover that patrols a home and detects gas, motion and obstacles. Visitors scroll through the problem, solution, features, how it works, components, impact and a gallery, and can play a built-in endless runner game like the Chrome dinosaur game. Both games have levels. A second game, VIGIL Dash, is a rhythm-style cube jumper with spikes, blocks and jump pads. Both games have sound effects with a mute button, the site opens with an animated VIGIL loading screen, glowing circuit lines move across the background, cards light up with a running glow border, and a soft cyan glow trail follows the mouse. A feedback form lets visitors rate the project and email their comments to the team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -101,7 +101,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;height:64px;padding:0 max(5vw
   </a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <div class="links" id="links">
-   <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#tech">Technology</a><a href="#impact">Impact</a><a href="#gallery">Gallery</a><a href="#game">Runner</a><a href="#dash">Dash</a><a href="#gashunt">Gas Hunt</a><a href="#feedback">Feedback</a>
+   <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#tech">Technology</a><a href="#impact">Impact</a><a href="#gallery">Gallery</a><a href="#game">Runner</a><a href="#dash">Dash</a><a href="#feedback">Feedback</a>
   </div>
  </div>
 </nav>
@@ -138,7 +138,6 @@ nav .wrap{display:flex;align-items:center;gap:16px;height:64px;padding:0 max(5vw
    <a class="btn pri" href="#solution">Explore the rover <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    <a class="btn" href="#game">Play VIGIL Runner</a>
    <a class="btn" href="#dash">Play VIGIL Dash</a>
-   <a class="btn" href="#gashunt">Play Gas Hunt</a>
   </div>
   <div class="stats">
    <div class="stat"><b>&lt;2 s</b><span>alert latency to your phone</span></div>
@@ -502,34 +501,6 @@ kbd{font:600 12px Inter,sans-serif;padding:4px 8px;border-radius:6px;border:1px 
  </div>
 </section>
 
-<style>
-.ghscreen{aspect-ratio:16/9;min-height:260px}
-.pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px);gap:8px;justify-content:center;margin-top:16px}
-.pad button{border-radius:14px;border:1px solid var(--line);background:rgba(16,30,66,.7);color:var(--ink);font-size:22px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
-.pad button:active,.pad button.on{background:rgba(34,211,238,.25);border-color:var(--cy)}
-.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
-</style>
-<section id="gashunt" class="band">
- <div class="wrap">
-  <div class="rv" style="text-align:center;margin-bottom:30px">
-   <h2>Gas Hunt</h2>
-   <p class="lead" style="margin:0 auto">Drive the rover through a dark house maze and find every hidden gas leak before time runs out. Watch the gas sensor: it beeps faster as you get closer.</p>
-  </div>
-  <div class="console rv" style="border-color:rgba(245,158,11,.45);box-shadow:0 0 0 6px rgba(245,158,11,.05),0 30px 80px -30px rgba(245,158,11,.45)">
-   <div class="hud"><span>GAS HUNT</span><div class="r"><span>Level<b id="gLv">1</b></span><span>Leaks<b id="gLk">0/2</b></span><span>Time<b id="gTm">45</b></span><span>Score<b id="gSc">0</b></span><span>Best<b id="gHi">0</b></span><button class="mute" type="button" aria-label="Mute sound" title="Sound on/off"><svg viewBox="0 0 24 24"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button></div></div>
-   <div class="screen ghscreen" id="gScr" role="application" aria-label="Gas Hunt game. Use arrow keys or WASD to drive.">
-    <canvas id="gCv"></canvas>
-    <div class="ov" id="gStart"><h3>Find the leaks</h3><p>Follow the gas sensor. Drive onto each leak to seal it.</p><button class="btn pri" id="gBStart">Start hunt</button></div>
-    <div class="ov" id="gOver" hidden><h3 style="color:var(--red)">Time's up!</h3><p id="gMsg"></p><button class="btn pri" id="gBAgain">Try again</button></div>
-    <div class="ov" id="gWin" hidden><h3 style="color:#4ade80">All leaks sealed!</h3><p id="gWinMsg"></p><button class="btn pri" id="gBNext">Next level</button></div>
-   </div>
-   <div class="pad" id="gPad" aria-label="Driving controls"><button class="u" data-d="0" aria-label="Up">▲</button><button class="l" data-d="3" aria-label="Left">◀</button><button class="d" data-d="2" aria-label="Down">▼</button><button class="r" data-d="1" aria-label="Right">▶</button></div>
-   <div class="keys"><span><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to drive</span><span>Hold a button or the screen on mobile</span></div>
-   <div class="legend"><span><i style="background:#22d3ee"></i>Your rover</span><span><i style="background:#f59e0b"></i>Gas leak</span><span><i style="background:#a855f7"></i>Walls</span></div>
-  </div>
- </div>
-</section>
-
 <section id="feedback" class="band" style="background:linear-gradient(180deg,transparent,rgba(10,19,48,.7),transparent)">
  <div class="wrap fb">
   <div class="rv">
@@ -577,7 +548,7 @@ footer a{color:var(--mut);text-decoration:none;display:block;padding:5px 0}foote
     <p class="mut" style="margin-top:12px">Home Safety Rover System: autonomous patrol, multi-hazard detection and visual verification for 24/7 protection.</p>
    </div>
    <div><h4>Project</h4><a href="#problem">The problem</a><a href="#solution">Our solution</a><a href="#features">Key features</a><a href="#how">How it works</a></div>
-   <div><h4>Explore</h4><a href="#tech">Technology</a><a href="#impact">Social impact</a><a href="#gallery">Gallery</a><a href="#game">Play VIGIL Runner</a><a href="#dash">Play VIGIL Dash</a><a href="#gashunt">Play Gas Hunt</a><a href="#feedback">Give feedback</a></div>
+   <div><h4>Explore</h4><a href="#tech">Technology</a><a href="#impact">Social impact</a><a href="#gallery">Gallery</a><a href="#game">Play VIGIL Runner</a><a href="#dash">Play VIGIL Dash</a><a href="#feedback">Give feedback</a></div>
   </div>
   <div class="copy"><span>VIGIL · Home Safety Rover System</span><a href="#top" style="padding:0">Back to top ↑</a></div>
  </div>
@@ -1222,161 +1193,9 @@ window.addEventListener('pointercancel',()=>{dHold=false});
 let dVisible=false;
 const dObs=new IntersectionObserver(es=>{dVisible=es[0].isIntersecting},{threshold:.4});dObs.observe(dScr);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&ds==='run'){ds='paused'}else if(!document.hidden&&ds==='paused'){ds='run';dLast=performance.now();requestAnimationFrame(dLoop)}});
-// ===== GAS HUNT =====
-const gCv=document.getElementById('gCv'),gx=gCv.getContext('2d'),gScr=document.getElementById('gScr');
-const gEl=id=>document.getElementById(id);
-let gHi=0;try{gHi=+localStorage.getItem('vigilGasHi')||0}catch(e){}
-gEl('gHi').textContent=gHi;
-let gState='ready',gLvN=0,gScore=0,gC,gR,gW,gLeaks,gTime,gPos,gMove,gDir=-1,gSeen,gParts=[],gLast=0,gBeep=0,gT=0,gFlash=0;
-const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
-function gCfg(l){return{C:Math.min(21,11+2*l),R:Math.min(11,7+Math.floor(l/2)*2),leaks:Math.min(6,2+Math.floor((l+1)/2)),time:Math.max(35,45+l*4-Math.max(0,l-5)*6)}}
-function gBuild(){
- const c=gCfg(gLvN);gC=c.C;gR=c.R;gTime=c.time;
- gW=Array.from({length:gR},()=>Array.from({length:gC},()=>[1,1,1,1]));
- const vis=Array.from({length:gR},()=>Array(gC).fill(0)),stack=[[0,0]];vis[0][0]=1;
- while(stack.length){
-  const [x,y]=stack[stack.length-1];
-  const opts=[0,1,2,3].filter(d=>{const nx=x+DIRS[d][0],ny=y+DIRS[d][1];return nx>=0&&ny>=0&&nx<gC&&ny<gR&&!vis[ny][nx]});
-  if(!opts.length){stack.pop();continue}
-  const d=opts[Math.floor(Math.random()*opts.length)],nx=x+DIRS[d][0],ny=y+DIRS[d][1];
-  gW[y][x][d]=0;gW[ny][nx][(d+2)%4]=0;vis[ny][nx]=1;stack.push([nx,ny]);
- }
- for(let i=0;i<gC*gR*.12;i++){const x=1+Math.floor(Math.random()*(gC-2)),y=1+Math.floor(Math.random()*(gR-2)),d=Math.floor(Math.random()*4),nx=x+DIRS[d][0],ny=y+DIRS[d][1];gW[y][x][d]=0;gW[ny][nx][(d+2)%4]=0}
- const dist=Array.from({length:gR},()=>Array(gC).fill(-1)),q=[[0,0]];dist[0][0]=0;
- while(q.length){const [x,y]=q.shift();for(let d=0;d<4;d++)if(!gW[y][x][d]){const nx=x+DIRS[d][0],ny=y+DIRS[d][1];if(dist[ny][nx]<0){dist[ny][nx]=dist[y][x]+1;q.push([nx,ny])}}}
- const far=[];for(let y=0;y<gR;y++)for(let x=0;x<gC;x++)if(dist[y][x]>=Math.min(8,gC/2))far.push([x,y]);
- gLeaks=[];
- while(gLeaks.length<c.leaks&&far.length){const i=Math.floor(Math.random()*far.length),[x,y]=far.splice(i,1)[0];if(gLeaks.every(l=>Math.abs(l.x-x)+Math.abs(l.y-y)>=4))gLeaks.push({x,y,found:false})}
- gPos={x:0,y:0,fx:0,fy:0,face:1};gMove=null;gSeen=Array.from({length:gR},()=>Array(gC).fill(0));gParts=[];gFlash=0;
- gHud();
-}
-function gHud(){gEl('gLv').textContent=gLvN+1;gEl('gLk').textContent=gLeaks.filter(l=>l.found).length+'/'+gLeaks.length;gEl('gTm').textContent=Math.ceil(gTime);gEl('gSc').textContent=gScore}
-function gStart(fresh){
- if(fresh){gLvN=0;gScore=0}
- gBuild();gState='run';['gStart','gOver','gWin'].forEach(i=>gEl(i).hidden=true);sfx('start');
- gLast=performance.now();requestAnimationFrame(gLoop);
-}
-function gEnd(){
- gState='over';sfx(gScore>gHi?'best':'crash');
- let m='Reached level '+(gLvN+1)+' · Score '+gScore;
- if(gScore>gHi){gHi=gScore;gEl('gHi').textContent=gHi;m+=' · New best!';try{localStorage.setItem('vigilGasHi',gHi)}catch(e){}}
- gEl('gMsg').textContent=m;gEl('gOver').hidden=false;gDraw();
-}
-function gClear(){
- gState='won';const bonus=Math.ceil(gTime)*10;gScore+=bonus;gHud();sfx('level');
- gEl('gWinMsg').textContent='Level '+(gLvN+1)+' cleared · Time bonus +'+bonus+' · Score '+gScore;
- setTimeout(()=>{if(gState==='won')gEl('gWin').hidden=false},500);
-}
-function gTryMove(){
- if(gMove||gDir<0)return;
- const {x,y}=gPos;gPos.face=gDir;
- if(gW[y][x][gDir]){return}
- gMove={x0:x,y0:y,x1:x+DIRS[gDir][0],y1:y+DIRS[gDir][1],t:0};
-}
-function gLoop(now){
- if(gState!=='run')return;
- const dt=Math.min(2,(now-gLast)/16.67);gLast=now;gT+=dt;
- if(!god)gTime-=dt/60;
- if(gTime<=0){gTime=0;gHud();gEnd();return}
- gTryMove();
- if(gMove){
-  gMove.t+=dt/7;
-  const p=Math.min(1,gMove.t);gPos.fx=gMove.x0+(gMove.x1-gMove.x0)*p;gPos.fy=gMove.y0+(gMove.y1-gMove.y0)*p;
-  if(p>=1){gPos.x=gMove.x1;gPos.y=gMove.y1;gMove=null;
-   const L=gLeaks.find(l=>!l.found&&l.x===gPos.x&&l.y===gPos.y);
-   if(L){L.found=true;gScore+=100;sfx('coin');gFlash=12;for(let i=0;i<30;i++)gParts.push({x:L.x+.5,y:L.y+.5,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,l:40,c:Math.random()<.5?'#4ade80':'#f59e0b'});
-    if(gLeaks.every(l=>l.found)){gHud();gClear();gDraw();return}}
-   gTryMove();
-  }
- }
- for(let y=0;y<gR;y++)for(let x=0;x<gC;x++){if(Math.hypot(x-gPos.fx,y-gPos.fy)<2.6)gSeen[y][x]=1}
- const open=gLeaks.filter(l=>!l.found);
- const d=open.length?Math.min(...open.map(l=>Math.hypot(l.x-gPos.fx,l.y-gPos.fy))):99;
- const sig=Math.max(0,1-d/9);
- gBeep-=dt;if(sig>0.05&&gBeep<=0){gBeep=Math.max(6,55-sig*50);if(!muted)try{if(AC){tone(600+sig*900,600+sig*900,.05,'sine',.03)}}catch(e){}}
- gSig=sig;
- for(const q of gParts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt}gParts=gParts.filter(q=>q.l>0);
- if(gFlash>0)gFlash-=dt;
- gHud();gDraw();requestAnimationFrame(gLoop);
-}
-let gSig=0;
-const gFit=()=>{const r=gScr.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);gCv.width=Math.round(r.width*d);gCv.height=Math.round(r.height*d);gDraw()};
-function gDraw(){
- const W=gCv.width,H=gCv.height;if(!W||!gW)return;
- gx.setTransform(1,0,0,1,0,0);gx.fillStyle='#050a18';gx.fillRect(0,0,W,H);
- const top=H*.12,cs=Math.min(W/(gC+1),(H-top)/(gR+.6)),ox=(W-cs*gC)/2,oy=top+(H-top-cs*gR)/2;
- // floor
- for(let y=0;y<gR;y++)for(let x=0;x<gC;x++){gx.fillStyle=(x+y)%2?'#0c1636':'#0a1330';gx.fillRect(ox+x*cs,oy+y*cs,cs,cs)}
- // leaks (visible only near)
- for(const L of gLeaks){
-  const vis=L.found||Math.hypot(L.x-gPos.fx,L.y-gPos.fy)<2.2;if(!vis)continue;
-  const cx=ox+(L.x+.5)*cs,cy=oy+(L.y+.5)*cs;
-  if(L.found){gx.fillStyle='#4ade80';gx.font=`700 ${cs*.5}px Inter, sans-serif`;gx.textAlign='center';gx.textBaseline='middle';gx.fillText('✓',cx,cy);continue}
-  const pr=1+Math.sin(gT*.2)*.15;gx.fillStyle='rgba(245,158,11,.35)';gx.beginPath();gx.arc(cx,cy,cs*.45*pr,0,7);gx.fill();
-  gx.fillStyle='#f59e0b';gx.shadowColor='#f59e0b';gx.shadowBlur=14;for(const [a,b,r] of [[-.15,.05,.18],[.12,-.05,.2],[0,.12,.16]]){gx.beginPath();gx.arc(cx+a*cs,cy+b*cs,r*cs,0,7);gx.fill()}gx.shadowBlur=0;
- }
- // walls
- gx.strokeStyle='#a855f7';gx.lineWidth=Math.max(2,cs*.08);gx.lineCap='round';gx.shadowColor='#a855f7';gx.shadowBlur=8;gx.beginPath();
- for(let y=0;y<gR;y++)for(let x=0;x<gC;x++){const X=ox+x*cs,Y=oy+y*cs,w=gW[y][x];
-  if(w[0]){gx.moveTo(X,Y);gx.lineTo(X+cs,Y)}if(w[3]){gx.moveTo(X,Y);gx.lineTo(X,Y+cs)}
-  if(x===gC-1&&w[1]){gx.moveTo(X+cs,Y);gx.lineTo(X+cs,Y+cs)}if(y===gR-1&&w[2]){gx.moveTo(X,Y+cs);gx.lineTo(X+cs,Y+cs)}}
- gx.stroke();gx.shadowBlur=0;
- // fog
- for(let y=0;y<gR;y++)for(let x=0;x<gC;x++){const d=Math.hypot(x-gPos.fx,y-gPos.fy);let a=d<1.6?0:d<2.6?(d-1.6)*.6:gSeen[y][x]?.6:.92;if(gState!=='run'&&gState!=='won')a=Math.min(a,.6);if(a>0){gx.fillStyle=`rgba(3,6,15,${a})`;gx.fillRect(ox+x*cs-.5,oy+y*cs-.5,cs+1,cs+1)}}
- // particles
- for(const q of gParts){gx.globalAlpha=Math.max(0,q.l/40);gx.fillStyle=q.c;gx.fillRect(ox+q.x*cs,oy+q.y*cs,3,3)}gx.globalAlpha=1;
- // rover
- const rx=ox+(gPos.fx+.5)*cs,ry=oy+(gPos.fy+.5)*cs,s=cs*.62;
- const lg=gx.createRadialGradient(rx,ry,0,rx,ry,cs*1.8);lg.addColorStop(0,'rgba(34,211,238,.18)');lg.addColorStop(1,'rgba(34,211,238,0)');gx.fillStyle=lg;gx.fillRect(rx-cs*2,ry-cs*2,cs*4,cs*4);
- gx.save();gx.translate(rx,ry);gx.rotate(gPos.face*Math.PI/2);
- gx.fillStyle='#0f172a';for(const [a,b] of [[-.5,-.35],[.38,-.35],[-.5,.2],[.38,.2]])gx.fillRect(a*s,b*s,s*.12,s*.22);
- const bg=gx.createLinearGradient(0,-s/2,0,s/2);bg.addColorStop(0,'#3b82f6');bg.addColorStop(1,'#1e3a8a');gx.fillStyle=bg;gx.strokeStyle='#22d3ee';gx.lineWidth=2;
- gx.beginPath();gx.roundRect?gx.roundRect(-s*.38,-s*.45,s*.76,s*.9,s*.15):gx.rect(-s*.38,-s*.45,s*.76,s*.9);gx.fill();gx.stroke();
- gx.fillStyle='#22d3ee';gx.shadowColor='#22d3ee';gx.shadowBlur=10;gx.beginPath();gx.arc(0,-s*.25,s*.1,0,7);gx.fill();gx.shadowBlur=0;
- gx.restore();
- // sensor bar
- const bw=Math.min(W*.35,260),bx=W*.03,by=H*.035,bh=Math.max(8,H*.03);
- gx.fillStyle='rgba(230,241,255,.85)';gx.font=`600 ${Math.max(11,H*.035)}px Inter, sans-serif`;gx.textAlign='left';gx.textBaseline='alphabetic';gx.fillText('Gas sensor',bx,by+bh*.9);
- const tx=bx+gx.measureText('Gas sensor ').width+6;
- gx.fillStyle='rgba(255,255,255,.1)';gx.fillRect(tx,by,bw,bh);
- const sc=gSig>.7?'#f43f5e':gSig>.35?'#f59e0b':'#4ade80';gx.fillStyle=sc;gx.shadowColor=sc;gx.shadowBlur=8;gx.fillRect(tx,by,bw*gSig,bh);gx.shadowBlur=0;
- if(god){gx.textAlign='right';gx.fillStyle='#facc15';gx.font=`700 ${Math.max(11,H*.035)}px Orbitron, sans-serif`;gx.fillText('CHEAT ON',W-W*.03,by+bh*.9)}
- if(gFlash>0){gx.fillStyle=`rgba(74,222,128,${gFlash/40})`;gx.fillRect(0,0,W,H)}
-}
-const gRo=new ResizeObserver(gFit);gRo.observe(gScr);
-gBuild();gDraw();
-gEl('gBStart').addEventListener('click',e=>{e.stopPropagation();gStart(true)});
-gEl('gBAgain').addEventListener('click',e=>{e.stopPropagation();gStart(true)});
-gEl('gBNext').addEventListener('click',e=>{e.stopPropagation();gLvN++;gStart(false)});
-['gBStart','gBAgain','gBNext'].forEach(i=>gEl(i).addEventListener('pointerdown',e=>e.stopPropagation()));
-const gKeys={ArrowUp:0,KeyW:0,ArrowRight:1,KeyD:1,ArrowDown:2,KeyS:2,ArrowLeft:3,KeyA:3};
-let gVisible=false,gHeld=[];
-const ghObs=new IntersectionObserver(es=>{gVisible=es[0].isIntersecting},{threshold:.4});ghObs.observe(gScr);
-window.addEventListener('keydown',e=>{
- if(e.target.closest&&e.target.closest('input,textarea'))return;
- if(gState==='run'&&e.code in gKeys){e.preventDefault();const d=gKeys[e.code];gHeld=gHeld.filter(v=>v!==d);gHeld.push(d);gDir=d}
- else if(gVisible&&gState!=='run'&&(e.code==='Enter')){e.preventDefault();if(gState==='won'){gLvN++;gStart(false)}else gStart(true)}
-});
-window.addEventListener('keyup',e=>{if(e.code in gKeys){const d=gKeys[e.code];gHeld=gHeld.filter(v=>v!==d);gDir=gHeld.length?gHeld[gHeld.length-1]:-1}});
-const gPad=gEl('gPad');
-gPad.querySelectorAll('button').forEach(b=>{
- const on=e=>{e.preventDefault();if(gState!=='run')return;gDir=+b.dataset.d;b.classList.add('on')};
- const off=()=>{if(gDir===+b.dataset.d)gDir=-1;b.classList.remove('on')};
- b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);
-});
-let gTouch=false;
-const gAim=e=>{const r=gScr.getBoundingClientRect(),W=r.width,H=r.height,top=H*.12,cs=Math.min(W/(gC+1),(H-top)/(gR+.6)),ox=(W-cs*gC)/2,oy=top+(H-top-cs*gR)/2;
- const dx=e.clientX-r.left-(ox+(gPos.fx+.5)*cs),dy=e.clientY-r.top-(oy+(gPos.fy+.5)*cs);if(Math.abs(dx)<cs*.4&&Math.abs(dy)<cs*.4){gDir=-1;return}
- gDir=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0)};
-gScr.addEventListener('pointerdown',e=>{if(e.target.closest('button')||gState!=='run')return;e.preventDefault();gTouch=true;gAim(e)});
-gScr.addEventListener('pointermove',e=>{if(gTouch)gAim(e)});
-window.addEventListener('pointerup',()=>{if(gTouch){gTouch=false;gDir=-1}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&gState==='run'){gState='paused'}else if(!document.hidden&&gState==='paused'){gState='run';gLast=performance.now();requestAnimationFrame(gLoop)}});
-
 const isJumpKey=e=>e.code==='Space'||e.key===' '||e.key==='ArrowUp';
 window.addEventListener('keydown',e=>{
  if(!isJumpKey(e))return;
- if(gState==='run')return;
  const inField=e.target.closest&&e.target.closest('button,a,input,textarea');
  if(st==='run'){e.preventDefault();jump();return}
  if(ds==='run'){e.preventDefault();if(!e.repeat)dPress();else dHold=true;return}
