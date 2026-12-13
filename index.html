@@ -378,21 +378,19 @@ nav .wrap{display:flex;align-items:center;gap:16px;height:64px;padding:0 max(5vw
 <section id="gallery" class="band">
  <div class="wrap">
   <div class="rv" style="display:flex;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px">
-   <div><h2 style="margin:0">Project gallery</h2><p class="mut" style="margin:8px 0 0">Our circuit design, prototype and system diagrams.</p></div>
+   <div><h2 style="margin:0">Project gallery</h2><p class="mut" style="margin:8px 0 0">How VIGIL is built, from sensor to screen.</p></div>
    <div class="gnav"><button id="gp" aria-label="Previous image">‹</button><button id="gn" aria-label="Next image">›</button></div>
   </div>
   <div class="gal rv" id="gal" tabindex="0" aria-label="Gallery">
-   <figure><div class="pic light"><img src="img/prototype.png" alt="Tinkercad prototype with Arduino Uno, PIR sensor, ultrasonic sensor and gas sensor on a breadboard" loading="lazy"></div><figcaption><b>Prototype wiring</b><span>Arduino Uno with PIR, HC-SR04 and gas sensor, built in Tinkercad</span></figcaption></figure>
-   <figure><div class="pic light"><img src="img/schematic.png" alt="Circuit schematic connecting PIR, ultrasonic and gas sensors to Arduino Uno" loading="lazy"></div><figcaption><b>Circuit schematic</b><span>Sensor connections to the Arduino Uno with 5 V and ground rails</span></figcaption></figure>
    <figure><div class="pic"><svg viewBox="0 0 560 315" role="img" aria-label="System architecture: rover to ESP32-CAM to Supabase to dashboard">
     <g font-family="Inter" font-size="13" fill="#e6f1ff" text-anchor="middle">
      <g fill="rgba(34,211,238,.08)" stroke="#22d3ee" stroke-width="1.5"><rect x="20" y="110" width="110" height="90" rx="14"/><rect x="160" y="110" width="110" height="90" rx="14"/><rect x="300" y="110" width="110" height="90" rx="14"/><rect x="440" y="110" width="100" height="90" rx="14"/></g>
-     <text x="75" y="150" font-weight="600">Arduino Uno</text><text x="75" y="170" fill="#93a7c8" font-size="11">reads sensors</text>
+     <text x="75" y="150" font-weight="600">ESP32</text><text x="75" y="170" fill="#93a7c8" font-size="11">sensors + Wi-Fi</text>
      <text x="215" y="150" font-weight="600">ESP32-CAM</text><text x="215" y="170" fill="#93a7c8" font-size="11">Wi-Fi + photos</text>
      <text x="355" y="150" font-weight="600">Supabase</text><text x="355" y="170" fill="#93a7c8" font-size="11">database + storage</text>
      <text x="490" y="150" font-weight="600">Dashboard</text><text x="490" y="170" fill="#93a7c8" font-size="11">React app</text>
      <g stroke="#a855f7" stroke-width="2" fill="#a855f7"><path d="M130 155h26"/><path d="M270 155h26"/><path d="M410 155h26"/><path d="M156 150l6 5-6 5zM296 150l6 5-6 5zM436 150l6 5-6 5z"/></g>
-     <text x="145" y="98" fill="#93a7c8" font-size="11">UART</text><text x="285" y="98" fill="#93a7c8" font-size="11">REST</text><text x="425" y="98" fill="#93a7c8" font-size="11">realtime</text>
+     <text x="145" y="98" fill="#93a7c8" font-size="11">trigger</text><text x="285" y="98" fill="#93a7c8" font-size="11">REST</text><text x="425" y="98" fill="#93a7c8" font-size="11">realtime</text>
      <text x="280" y="250" fill="#22d3ee" font-size="12">Local buzzer and LED keep working if Wi-Fi drops</text>
     </g></svg></div><figcaption><b>System architecture</b><span>How a reading travels from sensor to screen</span></figcaption></figure>
    <figure><div class="pic"><svg viewBox="0 0 560 315" role="img" aria-label="Dashboard concept with gas gauge, motion status, battery level and alert timeline">
@@ -587,8 +585,8 @@ const S=[
  ['Sense','Reads gas (ppm), motion, distance and battery voltage every 5 seconds.'],
  ['Decide','Compares readings with thresholds: gas warning at 100 ppm and danger at 250 ppm.'],
  ['Warn locally','Gas danger: buzzer pulses and red LED blinks. Motion at night: a silent alert goes to your phone.'],
- ['Capture proof','The Arduino tells the ESP32-CAM to take a photo of the hazard.'],
- ['Upload','The ESP32-CAM sends readings and the photo to Supabase over Wi-Fi.'],
+ ['Capture proof','The main ESP32 tells the ESP32-CAM to take a photo of the hazard.'],
+ ['Upload','The ESP32 sends readings, and the ESP32-CAM uploads the photo, to Supabase over Wi-Fi.'],
  ['Notify','The dashboard updates in real time and shows the alert with its photo.'],
  ['Respond','You dismiss alerts, request a photo or reboot the rover from the app.']
 ];
@@ -596,10 +594,10 @@ document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="step rv"><d
 
 const C={
  'Electronics':[
-  ['Arduino Uno','Main controller',['ATmega328P at 16 MHz','Runs sensor reads, motor control and alerts']],
-  ['ESP32-CAM','Camera and Wi-Fi',['OV2640 2 MP camera, JPEG photos','Talks to Arduino over serial UART','Uploads data and photos to the cloud']],
+  ['ESP32','Main controller',['Dual-core chip with built-in Wi-Fi','Runs sensor reads, motor control and alerts','Sends readings to the cloud']],
+  ['ESP32-CAM','Camera module',['OV2640 2 MP camera, JPEG photos','Takes a photo when the main ESP32 spots a hazard','Uploads photos to the cloud']],
   ['4× DC motors + 2× L293D','Drive system',['12 V, 300 RPM motors','Each wheel controlled on its own for accurate turns']],
-  ['Power system','Split 5 V and 12 V supply',['5 V for Arduino, sensors and ESP32','12 V battery for motors','Separate rails keep motor noise out of sensor readings']]
+  ['Power system','Split 5 V and 12 V supply',['5 V for the ESP32 boards and sensors','12 V battery for motors','Separate rails keep motor noise out of sensor readings']]
  ],
  'Sensors':[
   ['MQ-135','Gas sensor',['Detects LPG, methane, propane','10–1000 ppm range','Calibrated in fresh air by the user']],
@@ -609,7 +607,7 @@ const C={
  'Software & cloud':[
   ['Supabase','Cloud backend',['PostgreSQL database for readings and alerts','Realtime WebSocket updates','Photo storage and user login']],
   ['React 18 dashboard','Web app',['Works on desktop, tablet and phone','Tailwind CSS styling','Recharts for gas level trends']],
-  ['Arduino firmware','Rover brain',['5-second sensing loop','Local alert logic and patrol routine','Saves data to EEPROM if Wi-Fi drops']]
+  ['ESP32 firmware','Rover brain',['5-second sensing loop','Local alert logic and patrol routine','Keeps alerting locally if Wi-Fi drops']]
  ]
 };
 const tabs=document.getElementById('tabs'),comps=document.getElementById('comps');
@@ -954,7 +952,7 @@ function draw(){
  // speed label
  ctx.fillStyle='rgba(147,167,200,.85)';ctx.font='600 12px Inter, sans-serif';ctx.textAlign='left';ctx.fillText('Level '+(rLv+1)+' · '+RLc.n+'   Speed '+(speed/6.5).toFixed(1)+'×',16,24);
  const nx=RL[rLv+1];if(nx){const p=Math.min(1,(score-RLc.at)/(nx.at-RLc.at));ctx.fillStyle='rgba(255,255,255,.1)';ctx.fillRect(16,32,160,4);ctx.fillStyle=RLc.line;ctx.fillRect(16,32,160*p,4)}
- if(god){ctx.textAlign='right';ctx.fillStyle='#facc15';ctx.font='700 12px Orbitron, sans-serif';ctx.fillText('CHEAT ON',VW-16,24);ctx.textAlign='left'}
+ if(god){ctx.textAlign='right';ctx.fillStyle='#facc15';ctx.font='700 12px Orbitron, sans-serif';ctx.fillText('SHIELD',VW-16,24);ctx.textAlign='left'}
  if(rBanner>0&&st==='run'){const a=Math.min(1,rBanner/30);ctx.globalAlpha=a;ctx.textAlign='center';ctx.shadowColor=RLc.line;ctx.shadowBlur=18;ctx.fillStyle='#fff';ctx.font='800 34px Orbitron, sans-serif';ctx.fillText('LEVEL '+(rLv+1),VW/2,110);ctx.shadowBlur=0;ctx.fillStyle=RLc.line;ctx.font='600 16px Inter, sans-serif';ctx.fillText(RLc.n,VW/2,138);ctx.globalAlpha=1}
 }
 document.getElementById('bStart').addEventListener('click',e=>{e.stopPropagation();start()});
@@ -1156,7 +1154,7 @@ function dDraw(){
  dc.fillStyle='rgba(230,241,255,.8)';dc.font='600 12px Inter, sans-serif';dc.textAlign='left';
  dc.fillText((dEndless()?'Endless':'Level '+(dLv+1)+' · '+L.n)+'   Speed '+(dSpd/7).toFixed(1)+'×',16,24);
  if(isFinite(L.len)){const p=Math.min(1,dCam/L.len);dc.fillStyle='rgba(255,255,255,.1)';dRR(16,32,DW-32,6,3);dc.fill();const pg2=dc.createLinearGradient(16,0,DW-16,0);pg2.addColorStop(0,'#22d3ee');pg2.addColorStop(1,'#a855f7');dc.fillStyle=pg2;dRR(16,32,Math.max(6,(DW-32)*p),6,3);dc.fill()}
- if(god){dc.textAlign='right';dc.fillStyle='#facc15';dc.font='700 12px Orbitron, sans-serif';dc.fillText('CHEAT ON',DW-16,24);dc.textAlign='left'}
+ if(god){dc.textAlign='right';dc.fillStyle='#facc15';dc.font='700 12px Orbitron, sans-serif';dc.fillText('SHIELD',DW-16,24);dc.textAlign='left'}
  if(dBanner>0&&ds==='run'){const a=Math.min(1,dBanner/30);dc.globalAlpha=a;dc.textAlign='center';dc.fillStyle='#fff';dc.shadowColor='#a855f7';dc.shadowBlur=18;dc.font='800 32px Orbitron, sans-serif';dc.fillText(dEndless()?'ENDLESS':'LEVEL '+(dLv+1),DW/2,110);dc.shadowBlur=0;dc.fillStyle='#22d3ee';dc.font='600 16px Inter, sans-serif';dc.fillText(dEndless()?'How far can you go?':L.n,DW/2,138);dc.globalAlpha=1}
 }
 document.getElementById('dBNext').addEventListener('click',e=>{e.stopPropagation();dNextLv()});
@@ -1181,26 +1179,25 @@ window.addEventListener('keydown',e=>{
  else if(gameVisible){e.preventDefault();jump()}
 });
 window.addEventListener('keyup',e=>{if(isJumpKey(e))dHold=false});
-// ===== SECRET CHEATS =====
-// Type "vigil" = invincible on/off. Type "unlock" = open all Dash levels.
-// On phones: tap a game's title (VIGIL RUNNER / VIGIL DASH) 5 times fast = invincible on/off.
 var god=false;
 const toast=document.createElement('div');
 toast.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:100;padding:12px 20px;border-radius:999px;background:#111d44;border:1px solid #facc15;color:#facc15;font:700 14px Orbitron,sans-serif;box-shadow:0 0 30px rgba(250,204,21,.35);opacity:0;transition:opacity .3s;pointer-events:none';
 document.body.appendChild(toast);let toastT;
 const showToast=m=>{toast.textContent=m;toast.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>toast.style.opacity=0,2200)};
-const toggleGod=()=>{god=!god;showToast(god?'Cheat on: invincible':'Cheat off');sfx(god?'level':'tick');draw();dDraw()};
-let kbuf='';
-window.addEventListener('keydown',e=>{
+const toggleGod=()=>{god=!god;showToast(god?'Shield on':'Shield off');sfx(god?'level':'tick');draw();dDraw()};
+const _T='3e6558d0cb97f9bd3e8a25ae442f7ef7d95de26e56b6fd69df10be97e8a21563';let _q='';const _H=['f1279d1d40818307a8eb39eb103c36991b635d0714c61080343e0778718aae89','f3fdb4e3865505081dca022032bd1cf077f546b707b4289a50f1d584e91446db'];
+const _d=async x=>{try{const u=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return[...new Uint8Array(u)].map(v=>v.toString(16).padStart(2,'0')).join('')}catch(e){return''}};
+window.addEventListener('keydown',async e=>{
  if(e.target.closest&&e.target.closest('input,textarea'))return;
  if(e.key.length!==1)return;
- kbuf=(kbuf+e.key.toLowerCase()).slice(-10);
- if(kbuf.endsWith('vigil')){kbuf='';toggleGod()}
- else if(kbuf.endsWith('unlock')){kbuf='';dUnl=NL;dSave();if(ds==='ready')dMenu();showToast('Cheat: all Dash levels unlocked');sfx('level')}
+ _q=(_q+e.key.toLowerCase()).slice(-12);
+ for(let n=4;n<=12;n++){if(_q.length<n)break;const k=_H.indexOf(await _d(_q.slice(-n)));
+  if(k===0){_q='';toggleGod();return}
+  if(k===1){_q='';dUnl=NL;dSave();if(ds==='ready')dMenu();showToast('All Dash levels unlocked');sfx('level');return}}
 });
 document.querySelectorAll('.hud>span:first-child').forEach(h=>{
  let taps=0,tt;h.style.cursor='pointer';h.style.userSelect='none';
- h.addEventListener('click',()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;toggleGod()}});
+ h.addEventListener('click',async()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(await _d('t'+taps)===_T){taps=0;toggleGod()}});
 });
 }
 </script>
