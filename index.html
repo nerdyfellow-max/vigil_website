@@ -889,7 +889,7 @@ function loop(now){
  const rb={x:rover.x-26,y:rover.y-34,w:52,h:30};
  for(const o of obs){
   const pad=o.k==='gas'?8:4;
-  if(rb.x<o.x+o.w-pad&&rb.x+rb.w>o.x+pad&&rb.y<o.y+o.h&&rb.y+rb.h>o.y+pad){over();return}
+  if(!god&&rb.x<o.x+o.w-pad&&rb.x+rb.w>o.x+pad&&rb.y<o.y+o.h&&rb.y+rb.h>o.y+pad){over();return}
  }
  draw();requestAnimationFrame(loop);
 }
@@ -954,6 +954,7 @@ function draw(){
  // speed label
  ctx.fillStyle='rgba(147,167,200,.85)';ctx.font='600 12px Inter, sans-serif';ctx.textAlign='left';ctx.fillText('Level '+(rLv+1)+' · '+RLc.n+'   Speed '+(speed/6.5).toFixed(1)+'×',16,24);
  const nx=RL[rLv+1];if(nx){const p=Math.min(1,(score-RLc.at)/(nx.at-RLc.at));ctx.fillStyle='rgba(255,255,255,.1)';ctx.fillRect(16,32,160,4);ctx.fillStyle=RLc.line;ctx.fillRect(16,32,160*p,4)}
+ if(god){ctx.textAlign='right';ctx.fillStyle='#facc15';ctx.font='700 12px Orbitron, sans-serif';ctx.fillText('CHEAT ON',VW-16,24);ctx.textAlign='left'}
  if(rBanner>0&&st==='run'){const a=Math.min(1,rBanner/30);ctx.globalAlpha=a;ctx.textAlign='center';ctx.shadowColor=RLc.line;ctx.shadowBlur=18;ctx.fillStyle='#fff';ctx.font='800 34px Orbitron, sans-serif';ctx.fillText('LEVEL '+(rLv+1),VW/2,110);ctx.shadowBlur=0;ctx.fillStyle=RLc.line;ctx.font='600 16px Inter, sans-serif';ctx.fillText(RLc.n,VW/2,138);ctx.globalAlpha=1}
 }
 document.getElementById('bStart').addEventListener('click',e=>{e.stopPropagation();start()});
@@ -1060,7 +1061,7 @@ function dStep(dt,fxOnly){
   if(o.x>px+PS+2||o.x+o.w<px-2)continue;
   if(o.k==='s'){
    const ix=o.x+9,iw=o.w-18,iy=o.y+12;
-   if(px+PS>ix&&px<ix+iw&&dp.y+PS>iy&&dp.y<o.y+o.h){dDie();return}
+   if(!god&&px+PS>ix&&px<ix+iw&&dp.y+PS>iy&&dp.y<o.y+o.h){dDie();return}
   }else if(o.k==='p'){
    if(px+PS>o.x&&px<o.x+o.w&&dp.y+PS>=o.y-2){if(dp.vy>-10)sfx('pad');dp.vy=-17;dp.on=false;for(let i=0;i<10;i++)dParts.push({x:o.x+15,y:o.y,vx:(Math.random()-.5)*4,vy:-Math.random()*5,l:25,c:'#facc15',s:3})}
   }else{
@@ -1068,6 +1069,7 @@ function dStep(dt,fxOnly){
    if(ov){
     if(prevBottom<=o.y+6&&dp.vy>=0){dp.y=o.y-PS;dp.vy=0;dp.on=true}
     else if(dp.vy<0&&dp.y>o.y+o.h-10){dp.y=o.y+o.h;dp.vy=0}
+    else if(god){dp.y=o.y-PS;dp.vy=0;dp.on=true}
     else{dDie();return}
    }
   }
@@ -1154,6 +1156,7 @@ function dDraw(){
  dc.fillStyle='rgba(230,241,255,.8)';dc.font='600 12px Inter, sans-serif';dc.textAlign='left';
  dc.fillText((dEndless()?'Endless':'Level '+(dLv+1)+' · '+L.n)+'   Speed '+(dSpd/7).toFixed(1)+'×',16,24);
  if(isFinite(L.len)){const p=Math.min(1,dCam/L.len);dc.fillStyle='rgba(255,255,255,.1)';dRR(16,32,DW-32,6,3);dc.fill();const pg2=dc.createLinearGradient(16,0,DW-16,0);pg2.addColorStop(0,'#22d3ee');pg2.addColorStop(1,'#a855f7');dc.fillStyle=pg2;dRR(16,32,Math.max(6,(DW-32)*p),6,3);dc.fill()}
+ if(god){dc.textAlign='right';dc.fillStyle='#facc15';dc.font='700 12px Orbitron, sans-serif';dc.fillText('CHEAT ON',DW-16,24);dc.textAlign='left'}
  if(dBanner>0&&ds==='run'){const a=Math.min(1,dBanner/30);dc.globalAlpha=a;dc.textAlign='center';dc.fillStyle='#fff';dc.shadowColor='#a855f7';dc.shadowBlur=18;dc.font='800 32px Orbitron, sans-serif';dc.fillText(dEndless()?'ENDLESS':'LEVEL '+(dLv+1),DW/2,110);dc.shadowBlur=0;dc.fillStyle='#22d3ee';dc.font='600 16px Inter, sans-serif';dc.fillText(dEndless()?'How far can you go?':L.n,DW/2,138);dc.globalAlpha=1}
 }
 document.getElementById('dBNext').addEventListener('click',e=>{e.stopPropagation();dNextLv()});
@@ -1178,6 +1181,27 @@ window.addEventListener('keydown',e=>{
  else if(gameVisible){e.preventDefault();jump()}
 });
 window.addEventListener('keyup',e=>{if(isJumpKey(e))dHold=false});
+// ===== SECRET CHEATS =====
+// Type "vigil" = invincible on/off. Type "unlock" = open all Dash levels.
+// On phones: tap a game's title (VIGIL RUNNER / VIGIL DASH) 5 times fast = invincible on/off.
+var god=false;
+const toast=document.createElement('div');
+toast.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:100;padding:12px 20px;border-radius:999px;background:#111d44;border:1px solid #facc15;color:#facc15;font:700 14px Orbitron,sans-serif;box-shadow:0 0 30px rgba(250,204,21,.35);opacity:0;transition:opacity .3s;pointer-events:none';
+document.body.appendChild(toast);let toastT;
+const showToast=m=>{toast.textContent=m;toast.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>toast.style.opacity=0,2200)};
+const toggleGod=()=>{god=!god;showToast(god?'Cheat on: invincible':'Cheat off');sfx(god?'level':'tick');draw();dDraw()};
+let kbuf='';
+window.addEventListener('keydown',e=>{
+ if(e.target.closest&&e.target.closest('input,textarea'))return;
+ if(e.key.length!==1)return;
+ kbuf=(kbuf+e.key.toLowerCase()).slice(-10);
+ if(kbuf.endsWith('vigil')){kbuf='';toggleGod()}
+ else if(kbuf.endsWith('unlock')){kbuf='';dUnl=NL;dSave();if(ds==='ready')dMenu();showToast('Cheat: all Dash levels unlocked');sfx('level')}
+});
+document.querySelectorAll('.hud>span:first-child').forEach(h=>{
+ let taps=0,tt;h.style.cursor='pointer';h.style.userSelect='none';
+ h.addEventListener('click',()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;toggleGod()}});
+});
 }
 </script>
 </body>
