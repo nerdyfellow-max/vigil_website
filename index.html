@@ -867,7 +867,7 @@ const RL=[
 ];
 const lvEl=document.getElementById('lvEl');
 let rLv=0,rBanner=0;
-var cheatT=0;let rShake=0,rLines=mkSpeedLines(),rLastDt=1;let lastMile=0,st='ready',rover,obs,parts,speed,score,dist,spawnIn,t,last=0,stars,city;
+var cheatT=0;let rShakeEnd=0,rLines=mkSpeedLines(),rLastDt=1;let lastMile=0,st='ready',rover,obs,parts,speed,score,dist,spawnIn,t,last=0,stars,city;
 const fit=()=>{const r=scr.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);draw()};
 const ro=new ResizeObserver(fit);ro.observe(scr);
 stars=Array.from({length:60},()=>({x:Math.random()*VW,y:Math.random()*170,r:Math.random()*1.4+.3}));
@@ -888,10 +888,10 @@ function over(){
  const isRec=msg.includes('New best');
  for(let i=0;i<80;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*9;parts.push({x:rover.x,y:rover.y-25,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:40+Math.random()*25,c:['#f43f5e','#f59e0b','#fff','#22d3ee'][i%4]})}
  fxFlash(scr,'radial-gradient(circle at 20% 70%,rgba(255,255,255,.9),rgba(244,63,94,.5) 40%,transparent 75%)');
- rShake=14;
+ rShakeEnd=performance.now()+350;
  if(isRec)setTimeout(()=>fxRecord(scr),250);
  let fl=performance.now();
- const fxl=now=>{if(st!=='over')return;const dt=Math.min(2,(now-fl)/16.67);fl=now;for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.25*dt;p.vx*=.98;p.l-=dt}parts=parts.filter(p=>p.l>0);if(rShake>0)rShake-=dt;draw();if(parts.length||rShake>0)requestAnimationFrame(fxl)};
+ const fxl=now=>{if(st!=='over')return;const dt=Math.min(2,(now-fl)/16.67);fl=now;for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.25*dt;p.vx*=.98;p.l-=dt}parts=parts.filter(p=>p.l>0);draw();if(parts.length||performance.now()<rShakeEnd)requestAnimationFrame(fxl)};
  requestAnimationFrame(fxl);
  setTimeout(()=>{if(st==='over')ovOver.hidden=false},isRec?900:450);
 }
@@ -939,7 +939,7 @@ function draw(){
  const s=Math.min(cv.width/VW,cv.height/VH),ox=(cv.width-VW*s)/2,oy=(cv.height-VH*s)/2;
  ctx.setTransform(1,0,0,1,0,0);
  const RLc=RL[rLv];const g=ctx.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,RLc.sky);g.addColorStop(1,'#050a18');ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
- const shx=rShake>0?(Math.random()-.5)*rShake:0,shy=rShake>0?(Math.random()-.5)*rShake:0;ctx.setTransform(s,0,0,s,ox+shx*s,oy+shy*s);
+ const rk=Math.max(0,(rShakeEnd-performance.now())/350)*14,shx=rk?(Math.random()-.5)*rk:0,shy=rk?(Math.random()-.5)*rk:0;ctx.setTransform(s,0,0,s,ox+shx*s,oy+shy*s);
  // stars
  ctx.fillStyle='rgba(230,241,255,.7)';
  for(const st2 of stars){const x=((st2.x-dist*.05)%VW+VW)%VW;ctx.fillRect(x,st2.y,st2.r,st2.r)}
@@ -1040,10 +1040,11 @@ function dMenu(){
 }
 dGrid.addEventListener('click',e=>{const b=e.target.closest('.lvb');if(b&&!b.disabled){e.stopPropagation();dLv=+b.dataset.l;dStart()}});
 dGrid.addEventListener('pointerdown',e=>e.stopPropagation());
-let dCombo=0,dAirClr=0,dWasOn=true,dPops=[],dLines=mkSpeedLines(),dLastDt=1;let dBolts=[],dBossT=0,dCurLv=-1,dMile=0,ds='ready',dp,dObj,dParts,dCam,dSpd,dNext,dT,dLast=0,dAttempt=0,dHold=false,dShake=0;
+let dShakeEnd=0,dShakeDur=1,dShakeAmp=0;function dShakeKick(a,ms){dShakeAmp=a;dShakeDur=ms;dShakeEnd=performance.now()+ms}
+let dCombo=0,dAirClr=0,dWasOn=true,dPops=[],dLines=mkSpeedLines(),dLastDt=1;let dBolts=[],dBossT=0,dCurLv=-1,dMile=0,ds='ready',dp,dObj,dParts,dCam,dSpd,dNext,dT,dLast=0,dAttempt=0,dHold=false;
 const dFit=()=>{const r=dScr.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);dCv.width=Math.round(r.width*d);dCv.height=Math.round(r.height*d);dDraw()};
 const dRo=new ResizeObserver(dFit);dRo.observe(dScr);
-function dReset(){const L=DL[dLv];dRng=dEndless()?Math.random:mulberry(dLv*9973+17);dp={y:DG-PS,vy:0,on:true,rot:0,dead:false};dObj=[];dBolts=[];dBossT=0;dParts=[];dCam=0;dSpd=L.spd;dNext=700;dT=0;dShake=0;dBanner=110}
+function dReset(){const L=DL[dLv];dRng=dEndless()?Math.random:mulberry(dLv*9973+17);dp={y:DG-PS,vy:0,on:true,rot:0,dead:false};dObj=[];dBolts=[];dBossT=0;dParts=[];dCam=0;dSpd=L.spd;dNext=700;dT=0;dShakeEnd=0;dBanner=110}
 dReset();
 const spike=(x,y=DG)=>({k:'s',x,y:y-30,w:30,h:30});
 const block=(x,w,h,top)=>({k:'b',x,w,h,y:top!==undefined?top:DG-h});
@@ -1077,9 +1078,9 @@ function dStart(){cheatT=90;if(dCurLv!==dLv){dAttempt=0;dCurLv=dLv}dReset();dHud
 function dJumpTry(){if(dp.on){sfx('jump');dp.vy=-12.6;dp.on=false}}
 function dPress(){if(ds==='paused')return;if(ds==='won'){dNextLv();return}if(ds!=='run'){dStart();return}dHold=true;dJumpTry()}
 function dDie(){
- ds='over';dp.dead=true;dShake=12;const pct=dEndless()?0:Math.min(99,Math.floor(dCam/DL[dLv].len*100));sfx((dEndless()?Math.floor(dCam/50)>dHi:pct>dBest[dLv])?'best':'crash');
+ ds='over';dp.dead=true;const pct=dEndless()?0:Math.min(99,Math.floor(dCam/DL[dLv].len*100));sfx((dEndless()?Math.floor(dCam/50)>dHi:pct>dBest[dLv])?'best':'crash');
  for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*10;dParts.push({x:dCam+PX+PS/2,y:dp.y+PS/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:40+Math.random()*30,c:['#22d3ee','#a855f7','#fff','#f43f5e'][i%4],s:3+Math.random()*3})}
- dShake=18;dCombo=0;fxFlash(dScr,'radial-gradient(circle at 20% 70%,rgba(255,255,255,.9),rgba(168,85,247,.5) 40%,transparent 75%)');
+ dShakeKick(18,400);dCombo=0;fxFlash(dScr,'radial-gradient(circle at 20% 70%,rgba(255,255,255,.9),rgba(168,85,247,.5) 40%,transparent 75%)');
  let m;
  if(dEndless()){const s=Math.floor(dCam/50);m='Endless · Score '+s;if(s>dHi){dHi=s;m+=' · New best!';try{localStorage.setItem('vigilDashHi',dHi)}catch(e){}}}
  else{m='Level '+(dLv+1)+' · '+DL[dLv].n+' · Crashed at '+pct+'%';if(pct>dBest[dLv]){dBest[dLv]=pct;dSave();m+=' · New best!'}}
@@ -1093,7 +1094,7 @@ function dDie(){
 function dStep(dt,fxOnly){
  for(const q of dParts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=.25*dt;q.l-=dt}
  dParts=dParts.filter(q=>q.l>0);
- if(dShake>0)dShake-=dt;
+
  if(fxOnly)return;
  dT+=dt;dSpd=Math.min(10.5,7+dCam/4000);
  dCam+=dSpd*dt;
@@ -1136,7 +1137,7 @@ function dStep(dt,fxOnly){
   if(dBossT>Math.max(55,110-pr*60)&&dCam>400&&dCam<L.len-900){dBossT=0;
    let bx=dCam+PX+360+dRng()*260;bx=Math.round(bx/10)*10;
    if(!dObj.some(o=>Math.abs(o.x-bx)<150)&&!dBolts.some(b=>Math.abs(b.x-bx)<220))dBolts.push({x:bx,w:45,hit:false})}
-  for(const b of dBolts){b.w-=dt;if(b.w<=0&&!b.hit){b.hit=true;b.f=14;dObj.push(spike(b.x));sfx('zap');dShake=6;for(let i=0;i<14;i++)dParts.push({x:b.x+15,y:DG-10,vx:(Math.random()-.5)*6,vy:-Math.random()*6,l:30,c:'#facc15',s:3})}if(b.hit)b.f-=dt}
+  for(const b of dBolts){b.w-=dt;if(b.w<=0&&!b.hit){b.hit=true;b.f=14;dObj.push(spike(b.x));sfx('zap');dShakeKick(6,200);for(let i=0;i<14;i++)dParts.push({x:b.x+15,y:DG-10,vx:(Math.random()-.5)*6,vy:-Math.random()*6,l:30,c:'#facc15',s:3})}if(b.hit)b.f-=dt}
   dBolts=dBolts.filter(b=>!b.hit||b.f>0);
  }
  if(dEndless()){dScEl.textContent=Math.floor(dCam/50);if(Math.floor(dCam/5000)>dMile){dMile=Math.floor(dCam/5000);sfx('coin')}}
@@ -1168,7 +1169,7 @@ function dDraw(){
  dc.setTransform(1,0,0,1,0,0);
  const hue=DL[dLv].hue!==null?DL[dLv].hue+Math.sin(dCam/900)*12:200+Math.sin(dCam/900)*40;
  const g=dc.createLinearGradient(0,0,0,dCv.height);g.addColorStop(0,`hsl(${hue+40},70%,14%)`);g.addColorStop(1,`hsl(${hue},80%,6%)`);dc.fillStyle=g;dc.fillRect(0,0,dCv.width,dCv.height);
- const sx=dShake>0?(Math.random()-.5)*dShake:0,sy=dShake>0?(Math.random()-.5)*dShake:0;
+ const dk=Math.max(0,(dShakeEnd-performance.now())/dShakeDur)*dShakeAmp,sx=dk?(Math.random()-.5)*dk:0,sy=dk?(Math.random()-.5)*dk:0;
  dc.setTransform(s,0,0,s,ox+sx*s,oy+sy*s);
  // background squares (parallax)
  dc.strokeStyle='rgba(255,255,255,.06)';dc.lineWidth=2;
